@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>芒果找房_二手房新房租房推荐_真实房源查询平台</title>
+<meta name="description" content="芒果找房是专注真实房源的信息查询平台，提供二手房、新房、租房与小区楼盘的区域筛选、价格走势与看房预约服务，帮助购房者安心找房。">
+<meta name="keywords" content="芒果找房,二手房,新房,租房,真实房源,房源查询,购房">
+<meta property="og:title" content="芒果找房_二手房新房租房推荐_真实房源查询平台">
+<meta property="og:description" content="芒果找房提供二手房、新房、租房的一站式房源查询与看房预约，透明价格、真实核验，让每一次找房更省心。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.mangguozhaofang.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e7c66'/%3E%3Cpath d='M32 14c9 0 16 7 16 16 0 12-11 20-16 20s-16-8-16-20c0-9 7-16 16-16z' fill='%23ffc247'/%3E%3Cpath d='M32 14c3-4 8-6 12-5-1 5-5 8-9 8' fill='%2340a37c'/%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#0e7c66;
+  --brand-dark:#0a5c4c;
+  --brand-soft:#e6f4f0;
+  --accent:#ffb02e;
+  --accent-soft:#fff5e0;
+  --ink:#16241f;
+  --ink-2:#3c5148;
+  --ink-3:#6c827a;
+  --line:#dbe6e1;
+  --bg:#f6faf9;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(14,124,102,.10);
+  --shadow-hover:0 18px 40px rgba(14,124,102,.18);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:76px;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover{color:var(--brand);}
+button{font-family:inherit;cursor:pointer;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+
+.wrap{width:min(1180px,92vw);margin:0 auto;}
+
+/* 头部 */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.head-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{display:flex;align-items:center;gap:.55rem;font-size:1.25rem;font-weight:800;letter-spacing:.5px;color:var(--brand-dark);}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--brand);display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:700;}
+.logo small{display:block;font-size:.66rem;font-weight:500;color:var(--ink-3);letter-spacing:1px;line-height:1;}
+.nav{display:flex;align-items:center;gap:.35rem;}
+.nav a{padding:.45rem .8rem;border-radius:10px;font-size:.94rem;color:var(--ink-2);transition:.2s;}
+.nav a:hover{background:var(--brand-soft);color:var(--brand-dark);}
+.nav a[aria-current]{background:var(--brand);color:#fff;}
+.nav-toggle{display:none;background:var(--brand-soft);border:1px solid var(--line);color:var(--brand-dark);border-radius:10px;padding:.4rem .7rem;font-size:1.1rem;}
+
+/* Hero */
+.hero{
+  position:relative;
+  padding:clamp(2.5rem,6vw,4.6rem) 0 clamp(2rem,5vw,3.4rem);
+  background:
+    radial-gradient(60% 80% at 88% 8%, #d6f0e8 0%, transparent 60%),
+    radial-gradient(45% 60% at 5% 95%, #fff0cf 0%, transparent 65%),
+    linear-gradient(180deg,#f6faf9 0%,#eef7f4 100%);
+  overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;}
+.eyebrow{display:inline-flex;align-items:center;gap:.4rem;background:var(--accent-soft);color:#8a5800;font-size:.8rem;padding:.3rem .7rem;border-radius:999px;font-weight:600;border:1px solid #ffe2ab;}
+h1{font-size:clamp(1.8rem,3.6vw,2.75rem);line-height:1.28;margin:.85rem 0 .7rem;letter-spacing:-.4px;}
+h1 em{font-style:normal;color:var(--brand);}
+.hero p.lead{color:var(--ink-2);font-size:1.02rem;margin:0 0 1.3rem;max-width:34em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.4rem;}
+.btn{display:inline-flex;align-items:center;gap:.45rem;border-radius:12px;padding:.72rem 1.25rem;font-size:.95rem;font-weight:600;border:1px solid transparent;transition:.22s;}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(14,124,102,.28);}
+.btn-primary:hover{background:var(--brand-dark);color:#fff;transform:translateY(-2px);}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line);}
+.btn-ghost:hover{border-color:var(--brand);background:var(--brand-soft);transform:translateY(-2px);}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;}
+.hero-stats div strong{display:block;font-size:1.5rem;color:var(--brand-dark);line-height:1.2;}
+.hero-stats div span{font-size:.82rem;color:var(--ink-3);}
+.hero-visual{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-hover);}
+.hero-visual img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+.hero-badge{
+  position:absolute;left:1rem;bottom:1rem;background:rgba(255,255,255,.94);
+  border-radius:14px;padding:.6rem .9rem;font-size:.8rem;color:var(--ink-2);
+  box-shadow:var(--shadow);border:1px solid var(--line);
+}
+.hero-badge b{color:var(--brand-dark);display:block;font-size:.95rem;}
+
+/* 搜索筛选 */
+.search-panel{
+  margin-top:clamp(1.6rem,3vw,2.4rem);
+  background:#fff;border:1px solid var(--line);border-radius:20px;
+  padding:1.1rem;box-shadow:var(--shadow);
+}
+.search-row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;}
+.search-row label{font-size:.84rem;color:var(--ink-3);}
+.search-input{
+  flex:1 1 260px;min-width:0;padding:.66rem .9rem;border:1px solid var(--line);
+  border-radius:11px;font-size:.95rem;color:var(--ink);background:#fbfdfc;
+}
+.search-input:focus{border-color:var(--brand);background:#fff;}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.32rem .9rem;font-size:.84rem;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+.result-count{font-size:.85rem;color:var(--ink-3);margin-top:.8rem;}
+.empty-tip{display:none;margin-top:.9rem;padding:.8rem 1rem;background:var(--accent-soft);border:1px solid #ffe2ab;border-radius:12px;font-size:.88rem;color:#8a5800;}
+
+/* 区块通用 */
+section{padding:clamp(2.4rem,5vw,4rem) 0;}
+.sec-head{max-width:46rem;margin-bottom:1.8rem;}
+.sec-tag{font-size:.78rem;font-weight:700;letter-spacing:2px;color:var(--brand);text-transform:uppercase;}
+h2{font-size:clamp(1.4rem,2.6vw,2rem);margin:.4rem 0 .6rem;line-height:1.35;}
+h3{font-size:1.06rem;margin:0 0 .4rem;}
+.sec-head p{color:var(--ink-2);margin:0;font-size:.97rem;}
+.alt-bg{background:linear-gradient(180deg,#eef7f4 0%,#f6faf9 100%);}
+
+/* 房源卡片 */
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#bfe0d6;}
+.card-media{position:relative;overflow:hidden;}
+.card-media img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s;}
+.card:hover .card-media img{transform:scale(1.06);}
+.tag-pos{position:absolute;top:.7rem;left:.7rem;background:rgba(14,124,102,.92);color:#fff;font-size:.74rem;padding:.2rem .6rem;border-radius:999px;}
+.tag-pos.accent{background:rgba(255,176,46,.95);color:#4a2f00;}
+.card-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.45rem;flex:1;}
+.price{color:#c2410c;font-weight:800;font-size:1.12rem;}
+.price span{font-size:.78rem;font-weight:500;color:var(--ink-3);}
+.meta{display:flex;flex-wrap:wrap;gap:.45rem;font-size:.82rem;color:var(--ink-3);}
+.meta i{font-style:normal;background:var(--brand-soft);color:var(--brand-dark);border-radius:6px;padding:.05rem .45rem;}
+.card-actions{margin-top:auto;display:flex;gap:.5rem;padding-top:.6rem;}
+.act-btn{
+  flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:.42rem .5rem;font-size:.82rem;color:var(--ink-2);transition:.2s;display:inline-flex;justify-content:center;align-items:center;gap:.3rem;
+}
+.act-btn:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-soft);}
+.act-btn.liked{background:#ffeef0;border-color:#f5b6bf;color:#b91c4b;}
+.act-btn.saved{background:var(--accent-soft);border-color:#ffd48a;color:#8a5800;}
+
+/* 区域列表 */
+.area-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+.area-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.05rem 1.1rem;transition:.25s;}
+.area-card:hover{border-color:var(--brand);box-shadow:var(--shadow);}
+.area-card h3{color:var(--brand-dark);}
+.area-card p{font-size:.86rem;color:var(--ink-2);margin:.1rem 0 .5rem;}
+.area-card b{color:#c2410c;font-size:.95rem;}
+
+/* 服务流程 */
+.steps{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));counter-reset:step;}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.15rem;position:relative;}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-14px;left:1.1rem;width:30px;height:30px;border-radius:9px;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem;
+}
+.step h3{margin-top:.5rem;}
+.step p{font-size:.87rem;color:var(--ink-2);margin:0;}
+
+/* 资讯 */
+.news-grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+.news{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem;transition:.25s;}
+.news:hover{box-shadow:var(--shadow);transform:translateY(-3px);}
+.news time{font-size:.78rem;color:var(--ink-3);}
+.news p{font-size:.88rem;color:var(--ink-2);margin:.4rem 0 0;}
+
+/* 评价 */
+.reviews{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));}
+.review{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:1.1rem;}
+.review p{margin:.2rem 0 .6rem;font-size:.9rem;color:var(--ink-2);}
+.review cite{font-style:normal;font-size:.82rem;color:var(--brand-dark);font-weight:600;}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem;max-width:56rem;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:.95rem 1.1rem;
+  font-size:.96rem;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q::after{content:"＋";color:var(--brand);font-size:1.05rem;transition:.25s;}
+.faq-item.open .faq-q::after{content:"－";}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem;}
+.faq-a p{margin:0 0 1rem;font-size:.89rem;color:var(--ink-2);}
+
+/* CTA */
+.cta{
+  background:linear-gradient(120deg,var(--brand-dark),var(--brand) 58%,#1a9d81);
+  color:#fff;border-radius:24px;padding:clamp(1.8rem,4vw,2.8rem);
+  display:grid;gap:1.4rem;grid-template-columns:1.2fr .8fr;align-items:center;
+}
+.cta h2{color:#fff;margin-top:0;}
+.cta p{color:#d8f2ea;margin:.2rem 0 1.1rem;font-size:.95rem;}
+.cta .btn-primary{background:var(--accent);color:#3a2500;box-shadow:0 8px 22px rgba(0,0,0,.18);}
+.cta .btn-primary:hover{background:#ffc457;color:#3a2500;}
+.cta .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55);}
+.cta .btn-ghost:hover{background:rgba(255,255,255,.14);border-color:#fff;color:#fff;}
+.cta-box{display:flex;flex-wrap:wrap;gap:.6rem;}
+
+/* 页脚 */
+.site-footer{background:#12241f;color:#c9dcd6;padding:2.6rem 0 1.4rem;font-size:.88rem;}
+.foot-grid{display:grid;gap:1.6rem;grid-template-columns:1.4fr 1fr 1fr 1fr;}
+.site-footer h3{color:#fff;font-size:.98rem;margin-bottom:.7rem;}
+.site-footer a{color:#c9dcd6;}
+.site-footer a:hover{color:var(--accent);}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;display:flex;flex-wrap:wrap;gap:.7rem;justify-content:space-between;color:#8fa9a1;font-size:.8rem;}
+
+/* Toast / 回到顶部 */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:#12241f;color:#fff;padding:.7rem 1.2rem;border-radius:12px;font-size:.86rem;
+  opacity:0;pointer-events:none;transition:.28s;z-index:120;box-shadow:0 10px 30px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;z-index:110;width:46px;height:46px;border-radius:14px;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;box-shadow:0 8px 22px rgba(14,124,102,.35);
+  opacity:0;pointer-events:none;transition:.28s;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{background:var(--brand-dark);}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .hero-visual{order:-1;}
+  .cta{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;}
+  .nav{
+    position:absolute;right:4vw;top:calcref;top:64px;
+    flex-direction:column;align-items:stretch;gap:.15rem;
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:.5rem;min-width:180px;box-shadow:var(--shadow);
+    display:none;
+  }
+  .nav.open{display:flex;}
+  .nav a{padding:.6rem .8rem;}
+  .hero-stats{gap:1.1rem;}
+  .hero-stats div strong{font-size:1.28rem;}
+  .foot-grid{grid-template-columns:1fr;}
+  .search-row{gap:.5rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap head-bar">
+    <a class="logo" href="#top" aria-label="芒果找房首页">
+      <span class="logo-mark" aria-hidden="true">芒</span>
+      <span>芒果找房<small>REAL LISTINGS</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#listings" aria-current="true">精选房源</a>
+      <a href="#areas">热门区域</a>
+      <a href="#service">看房服务</a>
+      <a href="#news">市场资讯</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">真实核验房源 · 每日更新</span>
+          <h1 id="heroTitle">芒果找房，让每一次<em>找房</em>都更安心</h1>
+          <p class="lead">芒果找房聚合二手房、新房与租房三类信息，覆盖核心城区与新兴板块。每套房源在展示前均经过产权核验与实勘拍摄，价格、面积、朝向与楼层信息完整标注，支持按预算、户型和通勤时间自由筛选，帮助你少走弯路，快速锁定合适居所。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#listings">浏览精选房源</a>
+            <a class="btn btn-ghost" href="#service">预约免费看房</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>32,800+</strong><span>在架真实房源</span></div>
+            <div><strong>146</strong><span>覆盖住宅小区</span></div>
+            <div><strong>98.6%</strong><span>用户满意度</span></div>
+          </div>
+        </div>
+        <figure class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1100&q=80" alt="芒果找房平台推荐的城市住宅小区实景与楼栋外观" width="1100" height="825" loading="eager">
+          <figcaption class="hero-badge">
+            <b>今日新增 268 套</b>
+            其中 41 套为业主直售
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="search-panel" role="search" aria-label="房源筛选">
+        <div class="search-row">
+          <label for="searchInput">房源关键词</label>
+          <input class="search-input" id="searchInput" type="search" placeholder="输入小区名、板块或房型，例如：滨河学区、三居、地铁口">
+          <button class="btn btn-primary" id="searchBtn" type="button">筛选房源</button>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="房源类别">
+          <button class="chip" type="button" data-cat="全部" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-cat="二手房" aria-pressed="false">二手房</button>
+          <button class="chip" type="button" data-cat="新房" aria-pressed="false">新房</button>
+          <button class="chip" type="button" data-cat="租房" aria-pressed="false">租房</button>
+        </div>
+        <p class="result-count" id="resultCount" aria-live="polite">共 6 套符合条件的房源</p>
+        <p class="empty-tip" id="emptyTip">暂未找到匹配的房源，试试更换关键词或切换类别。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="listings" aria-labelledby="listingsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Featured Listings</span>
+        <h2 id="listingsTitle">芒果找房精选房源推荐</h2>
+        <p>以下房源均为平台核验后的在架信息，包含总价、户型、建成年限与所在板块。点击爱心可标记意向，收藏按钮可把房源加入待看清单。</p>
+      </div>
+
+      <div class="grid" id="listingsGrid">
+
+        <article class="card" data-cat="二手房" data-keywords="滨河 学区 三居 二手房 江景">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80" alt="滨河路滨河花园南北通透三居二手房客厅实景" width="800" height="500" loading="lazy">
+            <span class="tag-pos">业主直售</span>
+          </div>
+          <div class="card-body">
+            <h3>滨河花园 · 南北通透三居</h3>
+            <p class="price">¥358万 <span>单价约 3.2 万/㎡</span></p>
+            <div class="meta"><i>112㎡</i><i>3室2厅</i><i>11层</i><i>2016年</i></div>
+            <div class="card-actions">
+              <button class="act-btn like-btn" type="button" aria-pressed="false">♡ 心动 <span class="like-num">42</span></button>
+              <button class="act-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="新房" data-keywords="江湾 新房 精装 地铁">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="江湾里精装新房样板间现代客厅与落地窗采光" width="800" height="500" loading="lazy">
+            <span class="tag-pos accent">尾盘特惠</span>
+          </div>
+          <div class="card-body">
+            <h3>江湾里 · 精装两居新房</h3>
+            <p class="price">¥268万起 <span>首付约 80 万</span></p>
+            <div class="meta"><i>89㎡</i><i>2室2厅</i><i>地铁 600m</i><i>2027年交付</i></div>
+            <div class="card-actions">
+              <button class="act-btn like-btn" type="button" aria-pressed="false">♡ 心动 <span class="like-num">76</span></button>
+              <button class="act-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="租房" data-keywords="云栖 租房 一居 押一付三 拎包">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80" alt="云栖公寓一居室租房卧室与书桌靠窗布置" width="800" height="500" loading="lazy">
+            <span class="tag-pos">拎包入住</span>
+          </div>
+          <div class="card-body">
+            <h3>云栖公寓 · 朝南一居</h3>
+            <p class="price">¥4200/月 <span>押一付三</span></p>
+            <div class="meta"><i>46㎡</i><i>1室1厅</i><i>7层</i><i>含物业</i></div>
+            <div class="card-actions">
+              <button class="act-btn like-btn" type="button" aria-pressed="false">♡ 心动 <span class="like-num">28</span></button>
+              <button class="act-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="二手房" data-keywords="学府 学区 两居 二手房 满五">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80" alt="学府公寓两居室二手房客厅木地板与采光窗实景" width="800" height="500" loading="lazy">
+            <span class="tag-pos">满五唯一</span>
+          </div>
+          <div class="card-body">
+            <h3>学府公寓 · 学区内两居</h3>
+            <p class="price">¥292万 <span>单价约 3.0 万/㎡</span></p>
+            <div class="meta"><i>96㎡</i><i>2室1厅</i><i>5层</i><i>2014年</i></div>
+            <div class="card-actions">
+              <button class="act-btn like-btn" type="button" aria-pressed="false">♡ 心动 <span class="like-num">55</span></button>
+              <button class="act-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="新房" data-keywords="翠湖 新房 大平层 改善">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80" alt="翠湖壹号大平层新房样板间餐客一体空间" width="800" height="500" loading="lazy">
+            <span class="tag-pos accent">改善优选</span>
+          </div>
+          <div class="card-body">
+            <h3>翠湖壹号 · 湖景大平层</h3>
+            <p class="price">¥620万起 <span>一梯一户</span></p>
+            <div class="meta"><i>168㎡</i><i>4室2厅</i><i>18层</i><i>2028年交付</i></div>
+            <div class="card-actions">
+              <button class="act-btn like-btn" type="button" aria-pressed="false">♡ 心动 <span class="like-num">91</span></button>
+              <button class="act-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="租房" data-keywords="东湖 租房 合租 地铁 通勤">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80" alt="东湖里合租房源公共客厅与整面书架实景" width="800" height="500" loading="lazy">
+            <span class="tag-pos">省心合租</span>
+          </div>
+          <div class="card-body">
+            <h3>东湖里 · 精致合租单间</h3>
+            <p class="price">¥2300/月 <span>含水电均摊</span></p>
+            <div class="meta"><i>18㎡</i><i>独立卫浴</i><i>地铁 400m</i><i>限两人</i></div>
+            <div class="card-actions">
+              <button class="act-btn like-btn" type="button" aria-pressed="false">♡ 心动 <span class="like-num">19</span></button>
+              <button class="act-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="areas" class="alt-bg" aria-labelledby="areasTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Hot Areas</span>
+        <h2 id="areasTitle">芒果找房热门区域参考均价</h2>
+        <p>区域数据由平台成交记录与在架报价综合测算，每周更新一次，可用于比较不同板块的购房成本与通勤便利度。</p>
+      </div>
+      <div class="area-grid">
+        <div class="area-card">
+          <h3>滨河板块</h3>
+          <p>江景资源集中，学区内二手房流通活跃，适合改善型家庭。</p>
+          <b>参考均价 3.15 万/㎡</b>
+        </div>
+        <div class="area-card">
+          <h3>学府板块</h3>
+          <p>教育资源密集，老小区翻新率高，两居户型供给充足。</p>
+          <b>参考均价 2.96 万/㎡</b>
+        </div>
+        <div class="area-card">
+          <h3>江湾新城</h3>
+          <p>新盘扎堆，地铁 3 号线贯通，交付周期普遍在两年内。</p>
+          <b>参考均价 3.01 万/㎡</b>
+        </div>
+        <div class="area-card">
+          <h3>翠湖片区</h3>
+          <p>低密改善为主，大平层与叠院并重，环境安静宜居。</p>
+          <b>参考均价 3.68 万/㎡</b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="service" aria-labelledby="serviceTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Service Process</span>
+        <h2 id="serviceTitle">在芒果找房，看房只需四步</h2>
+        <p>从筛选到签约，平台提供全流程陪同与资料核验，避免重复跑腿和信息不对称带来的隐性成本。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>需求登记</h3>
+          <p>填写预算、区域与户型偏好，系统在十分钟内为你匹配在架房源。</p>
+        </div>
+        <div class="step">
+          <h3>线上核验</h3>
+          <p>查看产权证明、实勘照片与历史调价记录，判断房源真实度。</p>
+        </div>
+        <div class="step">
+          <h3>预约看房</h3>
+          <p>选择时间与顾问，实地看房后可当场比价并获取同小区成交参考。</p>
+        </div>
+        <div class="step">
+          <h3>签约交付</h3>
+          <p>协助资金监管与合同签署，完成后同步过户与交房节点提醒。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="alt-bg" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Market News</span>
+        <h2 id="newsTitle">近期找房市场资讯速览</h2>
+        <p>围绕成交节奏、价格变动与新盘入市整理的短讯，帮助你在决策前掌握最新动向。</p>
+      </div>
+      <div class="news-grid">
+        <article class="news">
+          <time datetime="2026-12-18">2026年12月18日</time>
+          <h3>年末成交回暖，两居户型关注度上升</h3>
+          <p>统计显示，十二月上旬平台带看量环比增长 14%，其中 90 平方米上下的两居房源咨询量增幅最明显，购房者更倾向于在春节前完成签约。</p>
+        </article>
+        <article class="news">
+          <time datetime="2026-12-11">2026年12月11日</time>
+          <h3>江湾新城两个新盘取得预售许可</h3>
+          <p>两个项目合计推出约 480 套房源，主力面积 89 至 126 平方米，精装交付标准统一，样板间已对外开放，可通过芒果找房预约集中看房。</p>
+        </article>
+        <article class="news">
+          <time datetime="2026-12-04">2026年12月4日</time>
+          <h3>租赁市场租金趋于平稳，长租需求增加</h3>
+          <p>核心城区一居室与合租单间租金环比基本持平，签约周期由平均 11 天缩短至 8 天，租客对房源真实性验证的关注度显著提升。</p>
+        </article>
+      </div>
+
+      <div class="reviews" style="margin-top:1.6rem;">
+        <blockquote class="review">
+          <p>“第一次看房就选到了合适的学区两居，房源照片和实地基本一致，顾问还主动提示了同小区的成交价格区间。”</p>
+          <cite>—— 李女士，学府板块购房者</cite>
+        </blockquote>
+        <blockquote class="review">
+          <p>“租房流程比想象中省事，从筛选到签合同只用了三天，费用明细写得很清楚，没有额外加价。”</p>
+          <cite>—— 周先生，云栖公寓租客</cite>
+        </blockquote>
+        <blockquote class="review">
+          <p>“平台的历史调价记录很有参考价值，帮我判断出哪套房子还有议价空间。”</p>
+          <cite>—— 陈先生，江湾新城购房者</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">FAQ</span>
+        <h2 id="faqTitle">关于芒果找房的常见问题</h2>
+        <p>以下问题整理自用户咨询记录，点击标题即可展开查看回复。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">房源信息会定期更新吗？</button>
+          <div class="faq-a"><p>会。芒果找房每日核对在架房源状态，已售、已租或下架的房源会在当日标记，超过三十天未更新的房源将自动进入复核流程，确保展示内容与实际一致。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">预约看房需要付费吗？</button>
+          <div class="faq-a"><p>预约看房与房源咨询均为免费服务。涉及过户、贷款等环节产生的费用由第三方机构按公开标准收取，平台会在签约前完整列明，不存在隐形收费。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何判断一套房子是否值得关注？</button>
+          <div class="faq-a"><p>建议从三个维度判断：一是区域近半年成交均价与在架报价的差距，二是同小区同户型的在架数量，三是通勤与生活配套的实际距离。平台在每个房源详情中均标注上述信息，可结合比较。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">租房房源支持短租吗？</button>
+          <div class="faq-a"><p>部分公寓类房源支持三个月起的短租安排，具体以房源标注为准。平台在筛选器中提供租期条件，你可以直接勾选后查看可短租的在架信息。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ctaTitle" style="padding-top:0;">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="ctaTitle">把找房计划交给芒果找房</h2>
+          <p>留下你的预算与区域偏好，平台顾问会在工作时间内与你联系，提供一份包含三到五套房源的对比清单，并协助安排集中看房时间。</p>
+          <a class="btn btn-primary" href="#listings">查看在架房源</a>
+        </div>
+        <div class="cta-box">
+          <a class="btn btn-ghost" href="#service">了解服务流程</a>
+          <a class="btn btn-ghost" href="#areas">查看区域均价</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>芒果找房</h3>
+        <p style="margin:0;color:#9fbbb2;">专注真实房源的二手房、新房与租房信息查询平台，以透明价格与实勘内容帮助用户做出更稳妥的居住决策。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#listings">精选房源</a></li>
+          <li><a href="#areas">热门区域</a></li>
+          <li><a href="#service">看房服务</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>房源频道</h3>
+        <ul>
+          <li><a href="#listings">二手房推荐</a></li>
+          <li><a href="#listings">新房信息</a></li>
+          <li><a href="#listings">租房合租</a></li>
+          <li><a href="#areas">区域均价</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务支持</h3>
+        <ul>
+          <li><a href="#service">预约看房</a></li>
+          <li><a href="#news">市场资讯</a></li>
+          <li><a href="#faq">购房问答</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 芒果找房 保留所有权利</span>
+      <span>真实房源 · 透明价格 · 专业陪同</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "芒果找房",
+  "alternateName": "芒果找房真实房源平台",
+  "url": "https://www.mangguozhaofang.com/",
+  "description": "芒果找房是专注真实房源的信息查询平台，提供二手房、新房、租房与小区楼盘的区域筛选、价格走势与看房预约服务。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "芒果找房",
+    "url": "https://www.mangguozhaofang.com/",
+    "logo": "https://www.mangguozhaofang.com/logo.png"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.mangguozhaofang.com/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  },
+  "hasPart": [
+    {"@type": "WebPage", "name": "精选房源推荐"},
+    {"@type": "WebPage", "name": "热门区域均价"},
+    {"@type": "WebPage", "name": "看房服务流程"},
+    {"@type": "WebPage", "name": "找房常见问题"}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var toastTimer = null;
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      mainNav.querySelectorAll('a').forEach(function(x){ x.removeAttribute('aria-current'); });
+      a.setAttribute('aria-current','true');
+    });
+  });
+
+  /* 房源筛选 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#listingsGrid .card'));
+  var searchInput = document.getElementById('searchInput');
+  var resultCount = document.getElementById('resultCount');
+  var emptyTip = document.getElementById('emptyTip');
+  var activeCat = '全部';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOk = (activeCat === '全部') || (card.dataset.cat === activeCat);
+      var text = (card.dataset.keywords + ' ' + card.textContent).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) !== -1;
+      var visible = catOk && kwOk;
+      card.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    resultCount.textContent = '共 ' + shown + ' 套符合条件的房源';
+    emptyTip.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeCat = chip.dataset.cat;
+      applyFilter();
+    });
+  });
+
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    applyFilter();
+    var kw = (searchInput.value || '').trim();
+    toast(kw ? '已按“' + kw + '”筛选房源' : '已按类别筛选房源');
+  });
+
+  var searchTimer = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 260);
+  });
+
+  /* 点赞与收藏状态 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var numEl = btn.querySelector('.like-num');
+      var n = parseInt(numEl.textContent, 10);
+      if(pressed){
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('liked');
+        btn.firstChild.nodeValue = '♡ 心动 ';
+        numEl.textContent = n - 1;
+        toast('已取消心动标记');
+      }else{
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('liked');
+        btn.firstChild.nodeValue = '♥ 已心动 ';
+        numEl.textContent = n + 1;
+        toast('已加入心动房源');
+      }
+    });
+  });
+
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.getAttribute('aria-pressed') === 'true';
+      if(saved){
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('saved');
+        btn.textContent = '☆ 收藏';
+        toast('已移出待看清单');
+      }else{
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('saved');
+        btn.textContent = '★ 已收藏';
+        toast('已加入待看清单');
+      }
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? a.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
